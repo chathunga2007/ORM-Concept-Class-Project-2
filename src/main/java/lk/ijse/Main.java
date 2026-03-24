@@ -32,10 +32,22 @@ public class Main {
 
         Session session = FactoryConfiguration.getInstance().getSession();
         Transaction transaction = session.beginTransaction();
-        session.persist(person);
-        transaction.commit();
-        session.close();
+        try {
+            session.persist(person);
+            transaction.commit();// db update
+            //success
+        } catch (Exception e) {
+            transaction.rollback();
+        }  finally {
+            session.close();
+        }
+
+        //SQL, HQl, JPQL
 
 //        FactoryConfiguration.getInstance();
+
+        Session session2 = FactoryConfiguration.getInstance().getSession();
+        Person person2 = session2.get(Person.class, 1);
+        System.out.println(person2);
     }
 }

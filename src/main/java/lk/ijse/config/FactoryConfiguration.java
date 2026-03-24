@@ -6,14 +6,19 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
-// HibernateUtill
-//    global accessible single instance - singleton
+//HibernateUtil
+//global accessible single instance - singleton
 public class FactoryConfiguration {
     private static FactoryConfiguration factoryConfiguration;
+    //thread-safe
+    //Heavyweight
+    //singleton used
+    //db connection, mapping maintain
+    //session
     private SessionFactory sessionFactory; // session
 
     public FactoryConfiguration() {
-        // Hibernate Bootstrapping & Schema Strategies
+        // Hibernate Bootstrapping & Schema Strategies(Start)
         Configuration configuration = new Configuration();
         configuration.configure("hibernet.cfg.xml");
 
@@ -31,6 +36,11 @@ public class FactoryConfiguration {
     }
 
     public Session getSession() {
+        //non-thread safe
+        //lightweight
+        //for db operations
+        //1st level caching
+        //2 nd level cashing self study
         return sessionFactory.openSession();
     }
 }
